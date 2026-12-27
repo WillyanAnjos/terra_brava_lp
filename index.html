@@ -23,7 +23,7 @@
 <nav class="topo" aria-label="Principal">
   <a href="#inicio" class="topo-marca"><img src="imagens/marca_deitada.webp" width="1600" height="250" alt="Terra Brava, início"></a>
   <div class="topo-links">
-    <a href="#mundo">Mundo</a><a href="#base">Base</a><a href="#fabrica">Fábrica</a><a href="#zumbis">Zumbis</a><a href="#armas">Armas</a><a href="#tribos">Tribos</a><a href="#grupo">Em grupo</a>
+    <a href="#grupo">Coop</a><a href="#mundo">Mundo</a><a href="#base">Base</a><a href="#fabrica">Fábrica</a><a href="#zumbis">Zumbis</a><a href="#armas">Armas</a><a href="#tribos">Tribos</a>
   </div>
   <a class="topo-compra" href="#comprar"><span data-chamada>Em breve</span> <span data-preco>R$ 29,90</span></a>
 </nav>
@@ -41,7 +41,7 @@
   </svg>
   <div class="abertura-miolo">
     <h1><img src="imagens/marca_deitada.webp" width="1600" height="250" alt="Terra Brava"></h1>
-    <p class="chamada">Sobreviva ao Brasil depois do fim</p>
+    <p class="chamada">Sobreviva ao Brasil depois do fim, só ou em coop de até 4</p>
     <div class="trailer">
       <video id="trailer" controls playsinline preload="metadata" poster="imagens/capa_do_trailer-1600.webp" width="1920" height="1080" aria-label="Trailer de Terra Brava">
         <source src="videos/trailer.mp4" type="video/mp4">
@@ -58,12 +58,31 @@
 
 <main id="conteudo">
 
+<section class="palco vinho" id="grupo">
+  <div class="miolo cabeca">
+    <h2>Coop para até 4: sobreviva com os seus amigos</h2>
+    <p>Um constrói, outro caça, outro vigia a cerca, e alguém sempre esquece o portão aberto. Hospede o seu mundo e chame até três amigos, com um código ou no mesmo Wi-Fi. Vai jogar só? Funciona offline.</p>
+  </div>
+  <div class="carrossel" data-carrossel="grupo" aria-label="Jogo em grupo"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><video src="videos/horda.mp4" poster="imagens/online_05_horda_4-1600.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Contra a horda"></video></div><figcaption><b>Contra a horda</b>Três amigos, munição contada.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_02_grupo" aria-label="Ampliar: A turma"><img src="imagens/online_02_grupo-800.webp" srcset="imagens/online_02_grupo-800.webp 800w, imagens/online_02_grupo-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A turma" loading="lazy" decoding="async"></button></div><figcaption><b>A turma</b>Cada um com o seu personagem e o seu equipamento.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_06_fogueira" aria-label="Ampliar: Depois da briga"><img src="imagens/online_06_fogueira-800.webp" srcset="imagens/online_06_fogueira-800.webp 800w, imagens/online_06_fogueira-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Depois da briga" loading="lazy" decoding="async"></button></div><figcaption><b>Depois da briga</b>Todos vivos em volta do fogo.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_01_visao_do_jogador" aria-label="Ampliar: Seus olhos"><img src="imagens/online_01_visao_do_jogador-800.webp" srcset="imagens/online_01_visao_do_jogador-800.webp 800w, imagens/online_01_visao_do_jogador-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Seus olhos" loading="lazy" decoding="async"></button></div><figcaption><b>Seus olhos</b>O mundo de vocês, em primeira pessoa.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_04_andando_5" aria-label="Ampliar: Em patrulha"><img src="imagens/online_04_andando_5-800.webp" srcset="imagens/online_04_andando_5-800.webp 800w, imagens/online_04_andando_5-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Em patrulha" loading="lazy" decoding="async"></button></div><figcaption><b>Em patrulha</b>Ninguém sai sozinho para longe.</figcaption></figure>
+    </div></div>
+  <div class="miolo pontos">
+    <div><h3>Conversem por voz</h3><p>O microfone é do próprio jogo e só liga quando você quiser.</p></div>
+    <div><h3>Cuidado com a mira</h3><p>Tiro de amigo machuca. Mina de amigo também.</p></div>
+    <div><h3>Continuem depois</h3><p>O mundo fica salvo com quem hospeda, com a mochila e o lugar de cada um.</p></div>
+  </div>
+</section>
+
 <section class="convite">
   <div class="miolo">
     <p class="convite-texto">O orelhão ainda está na esquina. O mercadinho está de portas abertas. Mas quem anda pela rua agora são os mortos-vivos.</p>
     <h2>O que você faz primeiro?</h2>
     <ul class="verbos">
-      <li><a href="#mundo">Explora</a></li><li><a href="#veiculos">Dirige</a></li><li><a href="#base">Constrói</a></li><li><a href="#energia">Acende a luz</a></li><li><a href="#fabrica">Automatiza</a></li><li><a href="#zumbis">Corre</a></li><li><a href="#armas">Atira</a></li><li><a href="#tribos">Invade</a></li><li><a href="#suprimento">Saqueia</a></li><li><a href="#terra">Planta</a></li><li><a href="#cachorro">Adestra</a></li><li><a href="#estacoes">Enfrenta o frio</a></li><li><a href="#grupo">Chama os amigos</a></li>
+      <li><a href="#grupo">Chama os amigos</a></li><li><a href="#mundo">Explora</a></li><li><a href="#veiculos">Dirige</a></li><li><a href="#base">Constrói</a></li><li><a href="#energia">Acende a luz</a></li><li><a href="#fabrica">Automatiza</a></li><li><a href="#zumbis">Corre</a></li><li><a href="#armas">Atira</a></li><li><a href="#tribos">Invade</a></li><li><a href="#suprimento">Saqueia</a></li><li><a href="#terra">Planta</a></li><li><a href="#cachorro">Adestra</a></li><li><a href="#estacoes">Enfrenta o frio</a></li>
     </ul>
   </div>
 </section>
@@ -349,25 +368,6 @@
     <div><h3>Vista-se</h3><p>Capacete, camisa, calça e sapato de couro seguram o frio e um pouco da pancada.</p></div>
     <div><h3>Quebre o gelo</h3><p>Tire blocos do lago congelado e derreta no fogo para ter o que beber.</p></div>
     <div><h3>Espere a tempestade</h3><p>A chuva enche o barril e rega a horta, mas apaga a fogueira que ficou do lado de fora.</p></div>
-  </div>
-</section>
-
-<section class="palco vinho" id="grupo">
-  <div class="miolo cabeca">
-    <h2>Até quatro no mesmo mundo</h2>
-    <p>Um constrói, outro caça, outro vigia a cerca, e alguém sempre esquece o portão aberto. Hospede o seu mundo e chame até três amigos, com um código ou no mesmo Wi-Fi. Vai jogar só? Funciona offline.</p>
-  </div>
-  <div class="carrossel" data-carrossel="grupo" aria-label="Jogo em grupo"><div class="trilho" tabindex="0">
-      <figure><div class="quadro"><video src="videos/horda.mp4" poster="imagens/online_05_horda_4-1600.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Contra a horda"></video></div><figcaption><b>Contra a horda</b>Três amigos, munição contada.</figcaption></figure>
-      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_02_grupo" aria-label="Ampliar: A turma"><img src="imagens/online_02_grupo-800.webp" srcset="imagens/online_02_grupo-800.webp 800w, imagens/online_02_grupo-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A turma" loading="lazy" decoding="async"></button></div><figcaption><b>A turma</b>Cada um com o seu personagem e o seu equipamento.</figcaption></figure>
-      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_06_fogueira" aria-label="Ampliar: Depois da briga"><img src="imagens/online_06_fogueira-800.webp" srcset="imagens/online_06_fogueira-800.webp 800w, imagens/online_06_fogueira-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Depois da briga" loading="lazy" decoding="async"></button></div><figcaption><b>Depois da briga</b>Todos vivos em volta do fogo.</figcaption></figure>
-      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_01_visao_do_jogador" aria-label="Ampliar: Seus olhos"><img src="imagens/online_01_visao_do_jogador-800.webp" srcset="imagens/online_01_visao_do_jogador-800.webp 800w, imagens/online_01_visao_do_jogador-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Seus olhos" loading="lazy" decoding="async"></button></div><figcaption><b>Seus olhos</b>O mundo de vocês, em primeira pessoa.</figcaption></figure>
-      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_04_andando_5" aria-label="Ampliar: Em patrulha"><img src="imagens/online_04_andando_5-800.webp" srcset="imagens/online_04_andando_5-800.webp 800w, imagens/online_04_andando_5-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Em patrulha" loading="lazy" decoding="async"></button></div><figcaption><b>Em patrulha</b>Ninguém sai sozinho para longe.</figcaption></figure>
-    </div></div>
-  <div class="miolo pontos">
-    <div><h3>Conversem por voz</h3><p>O microfone é do próprio jogo e só liga quando você quiser.</p></div>
-    <div><h3>Cuidado com a mira</h3><p>Tiro de amigo machuca. Mina de amigo também.</p></div>
-    <div><h3>Continuem depois</h3><p>O mundo fica salvo com quem hospeda, com a mochila e o lugar de cada um.</p></div>
   </div>
 </section>
 

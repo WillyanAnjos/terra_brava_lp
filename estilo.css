@@ -34,7 +34,7 @@ h3{font:400 24px/1.2 var(--titulo);letter-spacing:.01em}
 .paisagem{position:absolute;inset:auto 0 0;width:100%;height:62%;z-index:-1}
 .abertura-miolo{--larga:min(1080px,100vw - 2*var(--lado),(100svh - 56px - 312px)*16/9);width:max(var(--larga),min(300px,100%));padding-block:22px 34px;text-align:center}
 .abertura h1 img{width:min(100%,680px);margin-inline:auto}
-.chamada{font-weight:600;font-size:clamp(18px,2.2vw,24px);margin-bottom:18px}
+.chamada{text-wrap:balance;font-weight:600;font-size:clamp(18px,2.2vw,24px);margin-bottom:18px}
 .trailer{position:relative;background:#000;border:6px solid var(--breu);box-shadow:0 18px 50px #1d0b0899}
 .trailer video{width:100%;aspect-ratio:16/9;object-fit:cover}
 .tocar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;background:var(--laranja);color:var(--breu);border:0;border-radius:4px;font-weight:700;font-size:20px;padding:16px 26px 16px 20px}
