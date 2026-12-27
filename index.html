@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terra Brava: sobrevivência no Brasil depois do fim</title>
+<meta name="description" content="Jogo de sobrevivência em mundo aberto no Brasil. Construa sua base, monte uma fábrica, enfrente zumbis e tribos, sozinho ou em grupo de até 4. Em desenvolvimento para Android, iOS e Steam, por R$ 29,90.">
+<meta property="og:title" content="Terra Brava">
+<meta property="og:description" content="Sobreviva ao Brasil depois do fim. Em desenvolvimento para Android, iOS e Steam.">
+<meta property="og:image" content="https://willyananjos.github.io/terra_brava_lp/imagens/compartilhar.jpg">
+<meta property="og:url" content="https://willyananjos.github.io/terra_brava_lp/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1d0b08">
+<link rel="icon" href="imagens/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<nav class="topo" aria-label="Principal">
+  <a href="#inicio" class="topo-marca"><img src="imagens/marca_deitada.webp" width="1600" height="250" alt="Terra Brava, início"></a>
+  <div class="topo-links">
+    <a href="#mundo">Mundo</a><a href="#base">Base</a><a href="#fabrica">Fábrica</a><a href="#zumbis">Zumbis</a><a href="#armas">Armas</a><a href="#tribos">Tribos</a><a href="#grupo">Em grupo</a>
+  </div>
+  <a class="topo-compra" href="#comprar"><span data-chamada>Em breve</span> <span data-preco>R$ 29,90</span></a>
+</nav>
+
+<header class="abertura" id="inicio">
+  <svg class="paisagem" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#8e2a12" d="M0 330 Q170 250 330 290 T640 262 T960 300 T1290 236 T1600 300V520H0Z"/>
+    <path fill="#4d160d" d="M0 392V352h70v-34h64v-26h52v36h58v-52h70v60h62v-28h56v54h78v-30h54v58h60v42H0Z"/>
+    <g fill="#4d160d"><rect x="84" y="300" width="34" height="20" rx="4"/><rect x="258" y="256" width="38" height="22" rx="4"/><rect x="452" y="332" width="34" height="20" rx="4"/>
+      <path d="M1600 400V330h-60v-40h-70v28h-64v-44h-58v56h-72v-26h-60v52h-74v44Z"/><rect x="1484" y="270" width="38" height="22" rx="4"/><rect x="1352" y="254" width="34" height="22" rx="4"/></g>
+    <g fill="#ffb347"><path d="M88 334h12v12H88zM270 300h12v12h-12zM350 322h12v12h-12zM510 350h12v12h-12zM1490 312h12v12h-12zM1360 298h12v12h-12zM1290 344h12v12h-12z"/></g>
+    <path fill="#1d0b08" d="M0 400Q380 360 800 392T1600 384V520H0Z"/>
+    <g fill="#1d0b08"><path d="M176 60h14l6 360h-26zM120 96h126v9H120zM132 134h102v8H132zM1410 40h14l6 380h-26zM1352 78h130v9h-130zM1366 118h102v8h-102z"/></g>
+    <g fill="none" stroke="#1d0b08" stroke-width="2.4"><path d="M-20 60Q60 110 126 96M240 96Q800 330 1358 78M126 134Q-10 150-20 120M180 96Q780 380 1418 78M232 134Q800 400 1368 118M1476 78Q1550 104 1620 70M1462 118Q1550 140 1620 116"/></g>
+  </svg>
+  <div class="abertura-miolo">
+    <h1><img src="imagens/marca_deitada.webp" width="1600" height="250" alt="Terra Brava"></h1>
+    <p class="chamada">Sobreviva ao Brasil depois do fim</p>
+    <div class="trailer">
+      <video id="trailer" controls playsinline preload="metadata" poster="imagens/capa_do_trailer-1600.webp" width="1920" height="1080" aria-label="Trailer de Terra Brava">
+        <source src="videos/trailer.mp4" type="video/mp4">
+      </video>
+      <button class="tocar" type="button" id="tocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>Ver o trailer</button>
+    </div>
+    <div class="lojas" data-lojas>
+      <a class="loja" href="#comprar" data-loja="android"><svg viewBox="2.4 2 19.2 19.2" aria-hidden="true"><path d="M3 17.5a9 9 0 0 1 18 0z"/><path d="M7.2 9.8 5.3 6.5M16.8 9.8l1.9-3.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="14" r="1.05" class="olho"/><circle cx="16" cy="14" r="1.05" class="olho"/></svg><b>Android<small>Em desenvolvimento</small></b><span data-preco>R$ 29,90</span></a>
+      <a class="loja" href="#comprar" data-loja="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><b>iOS<small>Em desenvolvimento</small></b><span data-preco>R$ 29,90</span></a>
+      <a class="loja" href="#comprar" data-loja="steam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg><b>Steam<small>Em desenvolvimento</small></b><span data-preco>R$ 29,90</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="convite">
+  <div class="miolo">
+    <p class="convite-texto">O orelhão ainda está na esquina. O mercadinho está de portas abertas. Mas quem anda pela rua agora são os mortos-vivos.</p>
+    <h2>O que você faz primeiro?</h2>
+    <ul class="verbos">
+      <li><a href="#mundo">Explora</a></li><li><a href="#veiculos">Dirige</a></li><li><a href="#base">Constrói</a></li><li><a href="#energia">Acende a luz</a></li><li><a href="#fabrica">Automatiza</a></li><li><a href="#zumbis">Corre</a></li><li><a href="#armas">Atira</a></li><li><a href="#tribos">Invade</a></li><li><a href="#suprimento">Saqueia</a></li><li><a href="#terra">Planta</a></li><li><a href="#cachorro">Adestra</a></li><li><a href="#estacoes">Enfrenta o frio</a></li><li><a href="#grupo">Chama os amigos</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="palco capim" id="mundo">
+  <div class="miolo cabeca">
+    <h2>Um Brasil inteiro para vasculhar</h2>
+    <p>Favela no morro, fiação embolada na rua, caixa-d'água azul na laje. Em volta da ilha principal há mais quatro terras: a Serra do Cruzeiro, o Litoral do Farol, o Sertão e a Mata Fechada. Você nasce longe das cidades, sem nada na mão, e escolhe o rumo.</p>
+  </div>
+  <div class="carrossel" data-carrossel="mundo" aria-label="Lugares do mapa"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_rua_da_cidade" aria-label="Ampliar: A cidade"><img src="imagens/lugar_rua_da_cidade-800.webp" srcset="imagens/lugar_rua_da_cidade-800.webp 800w, imagens/lugar_rua_da_cidade-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A cidade" loading="lazy" decoding="async"></button></div><figcaption><b>A cidade</b>Fios, faixa de pedestre e um carro que não vai mais a lugar nenhum.</figcaption></figure>
+      <figure><div class="quadro"><video src="videos/favela.mp4" poster="imagens/lugar_favela-1600.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A favela"></video></div><figcaption><b>A favela</b>Lajes, becos e escadarias, com uma casa por cima da outra.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_farol_entardecer" aria-label="Ampliar: O farol"><img src="imagens/lugar_farol_entardecer-800.webp" srcset="imagens/lugar_farol_entardecer-800.webp 800w, imagens/lugar_farol_entardecer-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O farol" loading="lazy" decoding="async"></button></div><figcaption><b>O farol</b>Listrado de vermelho e branco, à vista de longe no litoral.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_fazenda" aria-label="Ampliar: A fazenda"><img src="imagens/lugar_fazenda-800.webp" srcset="imagens/lugar_fazenda-800.webp 800w, imagens/lugar_fazenda-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A fazenda" loading="lazy" decoding="async"></button></div><figcaption><b>A fazenda</b>Celeiro, feno e silo. Lugar bom para começar uma base.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_porto" aria-label="Ampliar: O porto"><img src="imagens/lugar_porto-800.webp" srcset="imagens/lugar_porto-800.webp 800w, imagens/lugar_porto-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O porto" loading="lazy" decoding="async"></button></div><figcaption><b>O porto</b>Contêineres e guindaste na beira do mar.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_aviao_caido" aria-label="Ampliar: O avião caído"><img src="imagens/lugar_aviao_caido-800.webp" srcset="imagens/lugar_aviao_caido-800.webp 800w, imagens/lugar_aviao_caido-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O avião caído" loading="lazy" decoding="async"></button></div><figcaption><b>O avião caído</b>Alguém não chegou ao destino. A carga ficou.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_vila_da_serra" aria-label="Ampliar: A vila da serra"><img src="imagens/lugar_vila_da_serra-800.webp" srcset="imagens/lugar_vila_da_serra-800.webp 800w, imagens/lugar_vila_da_serra-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A vila da serra" loading="lazy" decoding="async"></button></div><figcaption><b>A vila da serra</b>Meia dúzia de casas e a montanha atrás.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_vila_da_praia" aria-label="Ampliar: A vila da praia"><img src="imagens/lugar_vila_da_praia-800.webp" srcset="imagens/lugar_vila_da_praia-800.webp 800w, imagens/lugar_vila_da_praia-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A vila da praia" loading="lazy" decoding="async"></button></div><figcaption><b>A vila da praia</b>Uma rua só, reta, sem onde se esconder.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_posto_da_estrada" aria-label="Ampliar: O posto da estrada"><img src="imagens/lugar_posto_da_estrada-800.webp" srcset="imagens/lugar_posto_da_estrada-800.webp 800w, imagens/lugar_posto_da_estrada-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O posto da estrada" loading="lazy" decoding="async"></button></div><figcaption><b>O posto da estrada</b>Parada obrigatória para quem cruza o mapa.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_posto_militar" aria-label="Ampliar: O posto militar"><img src="imagens/lugar_posto_militar-800.webp" srcset="imagens/lugar_posto_militar-800.webp 800w, imagens/lugar_posto_militar-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O posto militar" loading="lazy" decoding="async"></button></div><figcaption><b>O posto militar</b>Barracas, torre de vigia e o que os soldados deixaram.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_torre_de_radio" aria-label="Ampliar: A torre de rádio"><img src="imagens/lugar_torre_de_radio-800.webp" srcset="imagens/lugar_torre_de_radio-800.webp 800w, imagens/lugar_torre_de_radio-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A torre de rádio" loading="lazy" decoding="async"></button></div><figcaption><b>A torre de rádio</b>Serve de referência de qualquer lado da ilha.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_cruzeiro" aria-label="Ampliar: O cruzeiro"><img src="imagens/lugar_cruzeiro-800.webp" srcset="imagens/lugar_cruzeiro-800.webp 800w, imagens/lugar_cruzeiro-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O cruzeiro" loading="lazy" decoding="async"></button></div><figcaption><b>O cruzeiro</b>A capela e o cemitério no caminho da serra.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_por_do_sol" aria-label="Ampliar: O fim da tarde"><img src="imagens/lugar_por_do_sol-800.webp" srcset="imagens/lugar_por_do_sol-800.webp 800w, imagens/lugar_por_do_sol-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O fim da tarde" loading="lazy" decoding="async"></button></div><figcaption><b>O fim da tarde</b>Bonito. E o aviso de que está na hora de voltar para casa.</figcaption></figure>
+    </div></div>
+  <div class="miolo pontos">
+    <div><h3>Entre nas casas</h3><p>Casa colonial, sobrado, pau a pique, barraco, boteco, padaria e drogaria guardam comida, ferramentas e peças de arma.</p></div>
+    <div><h3>Procure os sinais</h3><p>Fumaça no horizonte é aldeia. Fumaça vermelha é suprimento. Tiro ao longe é gente, e gente tem o que levar.</p></div>
+    <div><h3>Beba dos lagos</h3><p>São 22 lagos pelo mapa. A água crua faz mal: ferva no fogo antes de beber ou junte água da chuva em um barril.</p></div>
+    <div><h3>Marque a sua cama</h3><p>Ela aparece no mapa e é onde você acorda se a noite der errado.</p></div>
+  </div>
+</section>
+
+<section class="lado asfalto" id="veiculos">
+  <div class="miolo dupla">
+    <div class="texto">
+      <h2>Quatro veículos. O mapa todo atrás deles.</h2>
+      <p>Cada mundo esconde só quatro veículos, e eles nunca são fáceis de achar. Quando o motor pega, a estrada que levava uma tarde a pé passa a levar minutos.</p>
+      <ul>
+        <li>Dois hatches e um sedã com cara de garagem brasileira, com placa e lataria queimada de sol</li>
+        <li>Moto para quem prefere sair rápido a sair protegido</li>
+        <li>Farol para rodar de noite, atropelamento que machuca de verdade</li>
+      </ul>
+    </div>
+    <div class="carrossel" data-carrossel="veiculos" aria-label="Veículos"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="veiculo_seda" aria-label="Ampliar: Sedã"><img src="imagens/veiculo_seda-800.webp" srcset="imagens/veiculo_seda-800.webp 800w, imagens/veiculo_seda-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Sedã" loading="lazy" decoding="async"></button></div><figcaption><b>Sedã</b>Pintura queimada de sol, motor ainda firme.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="veiculo_hatch" aria-label="Ampliar: Hatch"><img src="imagens/veiculo_hatch-800.webp" srcset="imagens/veiculo_hatch-800.webp 800w, imagens/veiculo_hatch-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Hatch" loading="lazy" decoding="async"></button></div><figcaption><b>Hatch</b>Pequeno e esperto na estrada esburacada.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="veiculo_hatch_quadrado" aria-label="Ampliar: Quadradinho"><img src="imagens/veiculo_hatch_quadrado-800.webp" srcset="imagens/veiculo_hatch_quadrado-800.webp 800w, imagens/veiculo_hatch_quadrado-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Quadradinho" loading="lazy" decoding="async"></button></div><figcaption><b>Quadradinho</b>Aquele que todo mundo já teve na família.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="veiculo_moto" aria-label="Ampliar: Moto"><img src="imagens/veiculo_moto-800.webp" srcset="imagens/veiculo_moto-800.webp 800w, imagens/veiculo_moto-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Moto" loading="lazy" decoding="async"></button></div><figcaption><b>Moto</b>Passa onde o carro não passa.</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<section class="madeira" id="base">
+  <div class="miolo">
+    <div class="cabeca">
+      <h2>De um alicerce no mato a uma fortaleza</h2>
+      <p>Você constrói peça por peça, onde quiser: fundação, pilar, parede, laje, escada. Primeiro em madeira. Depois, com a chapa na mão, reforça em ferro cada parede que precisa aguentar mais. Arraste e veja uma base crescer.</p>
+    </div>
+    <div class="obra" id="obra">
+      <div class="obra-fotos">
+        <img class="vista" src="imagens/evolucao_01_alicerce-800.webp" srcset="imagens/evolucao_01_alicerce-800.webp 800w, imagens/evolucao_01_alicerce-1600.webp 1600w" sizes="(max-width:1280px) 95vw, 1240px" width="1600" height="900" alt="Alicerce" loading="lazy" decoding="async">
+        <img src="imagens/evolucao_02_casa_de_madeira-800.webp" srcset="imagens/evolucao_02_casa_de_madeira-800.webp 800w, imagens/evolucao_02_casa_de_madeira-1600.webp 1600w" sizes="(max-width:1280px) 95vw, 1240px" width="1600" height="900" alt="Casa de madeira" loading="lazy" decoding="async">
+        <img src="imagens/evolucao_03_sobrado_de_madeira-800.webp" srcset="imagens/evolucao_03_sobrado_de_madeira-800.webp 800w, imagens/evolucao_03_sobrado_de_madeira-1600.webp 1600w" sizes="(max-width:1280px) 95vw, 1240px" width="1600" height="900" alt="Sobrado de madeira" loading="lazy" decoding="async">
+        <img src="imagens/evolucao_04_reforcando-800.webp" srcset="imagens/evolucao_04_reforcando-800.webp 800w, imagens/evolucao_04_reforcando-1600.webp 1600w" sizes="(max-width:1280px) 95vw, 1240px" width="1600" height="900" alt="Térreo reforçado" loading="lazy" decoding="async">
+        <img src="imagens/evolucao_05_sobrado_de_ferro-800.webp" srcset="imagens/evolucao_05_sobrado_de_ferro-800.webp 800w, imagens/evolucao_05_sobrado_de_ferro-1600.webp 1600w" sizes="(max-width:1280px) 95vw, 1240px" width="1600" height="900" alt="Sobrado de ferro" loading="lazy" decoding="async">
+        <img src="imagens/evolucao_06_fortaleza_a_noite-800.webp" srcset="imagens/evolucao_06_fortaleza_a_noite-800.webp 800w, imagens/evolucao_06_fortaleza_a_noite-1600.webp 1600w" sizes="(max-width:1280px) 95vw, 1240px" width="1600" height="900" alt="Fortaleza cercada" loading="lazy" decoding="async">
+      </div>
+      <div class="obra-comando">
+        <output for="etapa" id="nome-etapa"></output>
+        <input type="range" id="etapa" min="0" max="5" step="1" value="0" aria-label="Etapa da construção">
+      </div>
+    </div>
+  </div>
+  <div class="carrossel" data-carrossel="base" aria-label="Construção"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="evolucao_08_chapa_na_mao_4" aria-label="Ampliar: Chapa na mão"><img src="imagens/evolucao_08_chapa_na_mao_4-800.webp" srcset="imagens/evolucao_08_chapa_na_mao_4-800.webp 800w, imagens/evolucao_08_chapa_na_mao_4-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Chapa na mão" loading="lazy" decoding="async"></button></div><figcaption><b>Chapa na mão</b>A parede de madeira vira ferro na sua frente, uma por vez.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="casa_04_por_dentro" aria-label="Ampliar: Por dentro"><img src="imagens/casa_04_por_dentro-800.webp" srcset="imagens/casa_04_por_dentro-800.webp 800w, imagens/casa_04_por_dentro-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Por dentro" loading="lazy" decoding="async"></button></div><figcaption><b>Por dentro</b>Tábua por tábua, com espaço para baú, cama e bancada.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="ataque_03_cerca" aria-label="Ampliar: Cercado"><img src="imagens/ataque_03_cerca-800.webp" srcset="imagens/ataque_03_cerca-800.webp 800w, imagens/ataque_03_cerca-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Cercado" loading="lazy" decoding="async"></button></div><figcaption><b>Cercado</b>A cerca de espinhos segura quem vem a pé.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="casa_05_ferro_manha" aria-label="Ampliar: Térreo de ferro"><img src="imagens/casa_05_ferro_manha-800.webp" srcset="imagens/casa_05_ferro_manha-800.webp 800w, imagens/casa_05_ferro_manha-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Térreo de ferro" loading="lazy" decoding="async"></button></div><figcaption><b>Térreo de ferro</b>Reforce primeiro onde vão bater.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="casa_02_madeira_frente" aria-label="Ampliar: A primeira casa"><img src="imagens/casa_02_madeira_frente-800.webp" srcset="imagens/casa_02_madeira_frente-800.webp 800w, imagens/casa_02_madeira_frente-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A primeira casa" loading="lazy" decoding="async"></button></div><figcaption><b>A primeira casa</b>Quatro paredes, uma porta e o fogo aceso.</figcaption></figure>
+    </div></div>
+  <div class="miolo pontos">
+    <div><h3>Suba andares</h3><p>Escadas, rampas, teto com alçapão e uma escada de sótão que recolhe atrás de você.</p></div>
+    <div><h3>Feche o terreno</h3><p>Cerca de espinhos, portão com cadeado que vira metal e grade na janela: dá para atirar por entre as barras, mas não para entrar.</p></div>
+    <div><h3>Arme a chegada</h3><p>Estrepes, armadilha de urso e mina terrestre. Só quem armou passa ileso, então avise os amigos.</p></div>
+    <div><h3>Deixe com a sua cara</h3><p>Pendure placas e escreva o que quiser nelas. Conserte o que quebrou. Decida onde fica cada baú.</p></div>
+  </div>
+</section>
+
+<section class="lado noite" id="energia">
+  <div class="miolo dupla inversa">
+    <div class="texto">
+      <h2>Quando escurece, a sua casa é a única acesa</h2>
+      <p>O painel solar carrega o gerador durante o dia, e a carga guardada segura a noite. Sem fio: tudo a até 20 metros do gerador funciona.</p>
+      <ul>
+        <li>Refletores que clareiam a mais de 100 metros e ofuscam quem vem de frente</li>
+        <li>Alarme que toca a sirene e acende tudo quando algo chega perto</li>
+        <li>Bateria para triplicar a carga guardada</li>
+        <li>Fogão elétrico para cozinhar sem lenha, mesmo na chuva</li>
+        <li>Um interruptor geral para apagar a casa inteira quando for melhor não ser visto</li>
+      </ul>
+      <p class="aviso">O localizador mostra a sua casa no mapa com uma luz vermelha no alto. As tribos também enxergam.</p>
+    </div>
+    <div class="carrossel" data-carrossel="energia" aria-label="Energia elétrica"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="casa_06_ferro_noite" aria-label="Ampliar: Terreno iluminado"><img src="imagens/casa_06_ferro_noite-800.webp" srcset="imagens/casa_06_ferro_noite-800.webp 800w, imagens/casa_06_ferro_noite-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Terreno iluminado" loading="lazy" decoding="async"></button></div><figcaption><b>Terreno iluminado</b>Refletores no alto clareiam tudo até a cerca.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="evolucao_07_ferro_de_perto" aria-label="Ampliar: Lâmpadas na fachada"><img src="imagens/evolucao_07_ferro_de_perto-800.webp" srcset="imagens/evolucao_07_ferro_de_perto-800.webp 800w, imagens/evolucao_07_ferro_de_perto-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Lâmpadas na fachada" loading="lazy" decoding="async"></button></div><figcaption><b>Lâmpadas na fachada</b>O ferro devolve a luz.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="casa_03_madeira_anoitecer" aria-label="Ampliar: Anoitecendo"><img src="imagens/casa_03_madeira_anoitecer-800.webp" srcset="imagens/casa_03_madeira_anoitecer-800.webp 800w, imagens/casa_03_madeira_anoitecer-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Anoitecendo" loading="lazy" decoding="async"></button></div><figcaption><b>Anoitecendo</b>A hora em que o gerador começa a gastar o que guardou.</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<section class="palco amarelo" id="fabrica">
+  <div class="miolo cabeca">
+    <h2>Monte uma fábrica que trabalha enquanto você caça</h2>
+    <p>Ponha a mineradora em cima de uma jazida, puxe a esteira e veja a pedra virar chapa. O desenho da linha é seu: onde ela divide, o que cada forno funde, em que baú tudo termina.</p>
+  </div>
+  <ol class="linha miolo">
+    <li><b>Mineradora</b>tira pedra, ferro, carvão e enxofre do chão</li>
+    <li><b>Esteira</b>leva tudo adiante</li>
+    <li><b>Separador</b>manda cada minério para um lado</li>
+    <li><b>Forno</b>funde ferro e enxofre, faz aço e carvão</li>
+    <li><b>Prensa</b>molda chapas, engrenagens e brocas</li>
+    <li><b>Baú</b>guarda, esperando você voltar</li>
+  </ol>
+  <div class="carrossel" data-carrossel="fabrica" aria-label="Fábrica"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><video src="videos/fabrica.mp4" poster="imagens/industria_01_linha_completa-1600.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A linha andando"></video></div><figcaption><b>A linha andando</b>O minério entra bruto de um lado e sai fundido do outro.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="industria_02_separador" aria-label="Ampliar: Separador"><img src="imagens/industria_02_separador-800.webp" srcset="imagens/industria_02_separador-800.webp 800w, imagens/industria_02_separador-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Separador" loading="lazy" decoding="async"></button></div><figcaption><b>Separador</b>Ferro à esquerda, enxofre à direita, o resto em frente. Você escolhe.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="industria_04_mineradora" aria-label="Ampliar: Mineradora"><img src="imagens/industria_04_mineradora-800.webp" srcset="imagens/industria_04_mineradora-800.webp 800w, imagens/industria_04_mineradora-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Mineradora" loading="lazy" decoding="async"></button></div><figcaption><b>Mineradora</b>Trabalha em qualquer chão de terra. Em cima de uma jazida, rende bem mais.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="industria_03_forno" aria-label="Ampliar: Forno pequeno"><img src="imagens/industria_03_forno-800.webp" srcset="imagens/industria_03_forno-800.webp 800w, imagens/industria_03_forno-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Forno pequeno" loading="lazy" decoding="async"></button></div><figcaption><b>Forno pequeno</b>Um túnel de tijolo que a esteira atravessa.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="industria_05_prensa" aria-label="Ampliar: Prensa"><img src="imagens/industria_05_prensa-800.webp" srcset="imagens/industria_05_prensa-800.webp 800w, imagens/industria_05_prensa-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Prensa" loading="lazy" decoding="async"></button></div><figcaption><b>Prensa</b>Chapas e engrenagens mais depressa, com menos ferro.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="industria_07_forno_noite" aria-label="Ampliar: Turno da noite"><img src="imagens/industria_07_forno_noite-800.webp" srcset="imagens/industria_07_forno_noite-800.webp 800w, imagens/industria_07_forno_noite-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Turno da noite" loading="lazy" decoding="async"></button></div><figcaption><b>Turno da noite</b>O painel mostra o que está fundindo e quanto gasta.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="industria_06_anoitecer" aria-label="Ampliar: A fábrica acesa"><img src="imagens/industria_06_anoitecer-800.webp" srcset="imagens/industria_06_anoitecer-800.webp 800w, imagens/industria_06_anoitecer-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A fábrica acesa" loading="lazy" decoding="async"></button></div><figcaption><b>A fábrica acesa</b>Linda de longe. Para as tribos também.</figcaption></figure>
+    </div></div>
+  <div class="miolo pontos">
+    <div><h3>Energia não sobra</h3><p>Cada máquina puxa do mesmo gerador que acende a casa. Mais produção de noite, menos luz na cerca.</p></div>
+    <div><h3>Barulho chama</h3><p>Máquina ligada atrai mortos-vivos, e fábrica grande atrai tribo. Paredes e teto em volta abafam o som.</p></div>
+    <div><h3>Bancadas de verdade</h3><p>Na mão sai só o básico. Máquinas e aço pedem a bancada industrial; armas, munição e explosivos, a bancada de armas.</p></div>
+  </div>
+</section>
+
+<section class="palco sangue" id="zumbis">
+  <div class="miolo cabeca">
+    <h2>Eles ouvem você</h2>
+    <p>Um tiro atravessa a cidade e volta com companhia. Os mortos-vivos seguem barulho, contornam muros e batem na parede até ela ceder. Mirar na cabeça resolve na hora. Errar custa caro.</p>
+  </div>
+  <div class="carrossel" data-carrossel="zumbis" aria-label="Zumbis"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="zumbis_02_chegando_3" aria-label="Ampliar: Perto demais"><img src="imagens/zumbis_02_chegando_3-800.webp" srcset="imagens/zumbis_02_chegando_3-800.webp 800w, imagens/zumbis_02_chegando_3-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Perto demais" loading="lazy" decoding="async"></button></div><figcaption><b>Perto demais</b>Quando dá para ver o rosto, já era para ter corrido.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="zumbis_01_horda_1" aria-label="Ampliar: Na cabeça"><img src="imagens/zumbis_01_horda_1-800.webp" srcset="imagens/zumbis_01_horda_1-800.webp 800w, imagens/zumbis_01_horda_1-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Na cabeça" loading="lazy" decoding="async"></button></div><figcaption><b>Na cabeça</b>Um tiro certo derruba qualquer um dos três tipos.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="zumbis_02_chegando_2" aria-label="Ampliar: A rua inteira"><img src="imagens/zumbis_02_chegando_2-800.webp" srcset="imagens/zumbis_02_chegando_2-800.webp 800w, imagens/zumbis_02_chegando_2-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A rua inteira" loading="lazy" decoding="async"></button></div><figcaption><b>A rua inteira</b>Eles vêm de onde veio o barulho.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="zumbis_02_chegando_4" aria-label="Ampliar: Cercado"><img src="imagens/zumbis_02_chegando_4-800.webp" srcset="imagens/zumbis_02_chegando_4-800.webp 800w, imagens/zumbis_02_chegando_4-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Cercado" loading="lazy" decoding="async"></button></div><figcaption><b>Cercado</b>Conte as balas antes de começar.</figcaption></figure>
+    </div></div>
+  <div class="miolo tipos" id="tipos">
+    <div><h3>Morto-vivo</h3><p>O mais comum. Sozinho, dá tempo de pensar. Nunca vem sozinho.</p><dl><div><dt>Vida</dt><dd><i style="width:53%"></i></dd><dd>180</dd></div><div><dt>Velocidade</dt><dd><i style="width:64%"></i></dd><dd>3,5 m/s</dd></div><div><dt>Dano</dt><dd><i style="width:53%"></i></dd><dd>24</dd></div></dl></div>
+    <div><h3>Corredor</h3><p>Cai rápido, mas alcança você antes.</p><dl><div><dt>Vida</dt><dd><i style="width:32%"></i></dd><dd>110</dd></div><div><dt>Velocidade</dt><dd><i style="width:100%"></i></dd><dd>5,5 m/s</dd></div><div><dt>Dano</dt><dd><i style="width:38%"></i></dd><dd>17</dd></div></dl></div>
+    <div><h3>Brutamontes</h3><p>Lento, enorme, e quebra parede com vontade.</p><dl><div><dt>Vida</dt><dd><i style="width:100%"></i></dd><dd>340</dd></div><div><dt>Velocidade</dt><dd><i style="width:53%"></i></dd><dd>2,9 m/s</dd></div><div><dt>Dano</dt><dd><i style="width:100%"></i></dd><dd>45</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="lado chumbo" id="armas">
+  <div class="miolo dupla">
+    <div class="texto">
+      <h2>Arma boa não se acha pronta. Se monta.</h2>
+      <p>Cano num barraco, coronha numa caixa, carregador no bolso de um inimigo. Junte as peças, leve à bancada e saia com algo que você mesmo montou.</p>
+      <ul>
+        <li>Lança, arco e flecha, revólver, duas pistolas, espingarda 12, fuzil de assalto, fuzil de batalha e rifle de ferrolho</li>
+        <li>Lanterna, silenciador, mira holográfica e luneta 4x, encaixados arrastando até a arma</li>
+        <li>A mira balança, o recuo sobe, a bala demora a chegar e cai no caminho</li>
+        <li>Prenda a respiração para firmar o tiro longo</li>
+        <li>Sons gravados de armas reais, inclusive o clique seco de quem esqueceu de recarregar</li>
+      </ul>
+    </div>
+    <div class="carrossel" data-carrossel="armas" aria-label="Armas"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="tiroteio_06_fuzil" aria-label="Ampliar: Fuzil de assalto"><img src="imagens/tiroteio_06_fuzil-800.webp" srcset="imagens/tiroteio_06_fuzil-800.webp 800w, imagens/tiroteio_06_fuzil-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Fuzil de assalto" loading="lazy" decoding="async"></button></div><figcaption><b>Fuzil de assalto</b>Cadência alta, recuo que sobe.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="tiroteio_08_sniper" aria-label="Ampliar: Luneta"><img src="imagens/tiroteio_08_sniper-800.webp" srcset="imagens/tiroteio_08_sniper-800.webp 800w, imagens/tiroteio_08_sniper-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Luneta" loading="lazy" decoding="async"></button></div><figcaption><b>Luneta</b>As marcas ajudam a calcular a queda da bala.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="tiroteio_07_espingarda" aria-label="Ampliar: Espingarda 12"><img src="imagens/tiroteio_07_espingarda-800.webp" srcset="imagens/tiroteio_07_espingarda-800.webp 800w, imagens/tiroteio_07_espingarda-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Espingarda 12" loading="lazy" decoding="async"></button></div><figcaption><b>Espingarda 12</b>De perto, encerra a conversa.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="tiroteio_05_escopeta_de_lado" aria-label="Ampliar: Na calçada"><img src="imagens/tiroteio_05_escopeta_de_lado-800.webp" srcset="imagens/tiroteio_05_escopeta_de_lado-800.webp 800w, imagens/tiroteio_05_escopeta_de_lado-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Na calçada" loading="lazy" decoding="async"></button></div><figcaption><b>Na calçada</b>Andar atirando abre o tiro. Pare, mire, respire.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="tiroteio_02_mercadinho" aria-label="Ampliar: Em frente ao mercadinho"><img src="imagens/tiroteio_02_mercadinho-800.webp" srcset="imagens/tiroteio_02_mercadinho-800.webp 800w, imagens/tiroteio_02_mercadinho-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Em frente ao mercadinho" loading="lazy" decoding="async"></button></div><figcaption><b>Em frente ao mercadinho</b>O carro serve de cobertura.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="tela_01_bancadas" aria-label="Ampliar: Bancada de armas"><img src="imagens/tela_01_bancadas-800.webp" srcset="imagens/tela_01_bancadas-800.webp 800w, imagens/tela_01_bancadas-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Bancada de armas" loading="lazy" decoding="async"></button></div><figcaption><b>Bancada de armas</b>É aqui que as peças viram arma.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="tela_03_bancada_de_armas" aria-label="Ampliar: O que fabricar"><img src="imagens/tela_03_bancada_de_armas-800.webp" srcset="imagens/tela_03_bancada_de_armas-800.webp 800w, imagens/tela_03_bancada_de_armas-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O que fabricar" loading="lazy" decoding="async"></button></div><figcaption><b>O que fabricar</b>Armas, munição e equipamento, com o custo à vista.</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<section class="palco brasa" id="tribos">
+  <div class="miolo cabeca">
+    <h2>Você não é o único tentando sobreviver</h2>
+    <p>As tribos começam do zero, como você. Cortam madeira, caçam, levantam a aldeia, juntam armas. Têm terra, rixas e memória. Se um deles vê você roubando o baú, a notícia corre e a vingança vem.</p>
+  </div>
+  <div class="carrossel" data-carrossel="tribos" aria-label="Tribos"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="aldeia_04_janta" aria-label="Ampliar: A janta"><img src="imagens/aldeia_04_janta-800.webp" srcset="imagens/aldeia_04_janta-800.webp 800w, imagens/aldeia_04_janta-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A janta" loading="lazy" decoding="async"></button></div><figcaption><b>A janta</b>Fogueira dentro de casa e comida para todos.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="aldeia_01_dia" aria-label="Ampliar: A aldeia"><img src="imagens/aldeia_01_dia-800.webp" srcset="imagens/aldeia_01_dia-800.webp 800w, imagens/aldeia_01_dia-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A aldeia" loading="lazy" decoding="async"></button></div><figcaption><b>A aldeia</b>Casa por casa, construída por eles enquanto você joga.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="ataque_01_avanco" aria-label="Ampliar: O bando a caminho"><img src="imagens/ataque_01_avanco-800.webp" srcset="imagens/ataque_01_avanco-800.webp 800w, imagens/ataque_01_avanco-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O bando a caminho" loading="lazy" decoding="async"></button></div><figcaption><b>O bando a caminho</b>Eles saem a pé da aldeia até a sua porta.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="ataque_02_cerco" aria-label="Ampliar: O cerco"><img src="imagens/ataque_02_cerco-800.webp" srcset="imagens/ataque_02_cerco-800.webp 800w, imagens/ataque_02_cerco-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O cerco" loading="lazy" decoding="async"></button></div><figcaption><b>O cerco</b>Uns dão cobertura, outros procuram a parede mais fraca.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="ataque_05_explosao" aria-label="Ampliar: C4 na parede"><img src="imagens/ataque_05_explosao-800.webp" srcset="imagens/ataque_05_explosao-800.webp 800w, imagens/ataque_05_explosao-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="C4 na parede" loading="lazy" decoding="async"></button></div><figcaption><b>C4 na parede</b>Porta trancada não é o fim da história.</figcaption></figure>
+    </div></div>
+  <div class="miolo pontos">
+    <div><h3>Invada a janta</h3><p>Algumas noites eles se juntam em volta da fogueira para comer. É a melhor hora para entrar, e a pior para ser pego.</p></div>
+    <div><h3>Defenda a sua casa</h3><p>Os ataques vêm em ondas, com cobertura, C4 e até torre para chegar ao segundo andar. Cada ataque que você repele deixa o próximo mais difícil.</p></div>
+    <div><h3>Assista à guerra</h3><p>Tribos brigam entre si por território. Dá para ficar de longe e recolher o que sobrar.</p></div>
+    <div><h3>Respeite a terra alheia</h3><p>Construa no território deles e vão mandar você sair. Uma vez.</p></div>
+  </div>
+</section>
+
+<section class="lado ceu" id="suprimento">
+  <div class="miolo dupla inversa">
+    <div class="texto">
+      <h2>Ouviu o avião? Corre.</h2>
+      <p>De tempos em tempos um avião cruza a ilha e solta uma caixa de paraquedas. Ela cai lacrada, soltando fumaça vermelha, e leva dois minutos para destravar.</p>
+      <p>Dois minutos parado, em campo aberto, com todo mundo em volta vendo a mesma fumaça. Dentro pode ter a arma que faltava.</p>
+    </div>
+    <div class="carrossel" data-carrossel="suprimento" aria-label="Suprimento aéreo"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="suprimento_02_paraquedas" aria-label="Ampliar: A queda"><img src="imagens/suprimento_02_paraquedas-800.webp" srcset="imagens/suprimento_02_paraquedas-800.webp 800w, imagens/suprimento_02_paraquedas-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A queda" loading="lazy" decoding="async"></button></div><figcaption><b>A queda</b>Você tem o tempo da descida para decidir se vai.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="suprimento_01_aviao" aria-label="Ampliar: O avião"><img src="imagens/suprimento_01_aviao-800.webp" srcset="imagens/suprimento_01_aviao-800.webp 800w, imagens/suprimento_01_aviao-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O avião" loading="lazy" decoding="async"></button></div><figcaption><b>O avião</b>Primeiro o som, depois a sombra.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="suprimento_04_chegando" aria-label="Ampliar: A chegada"><img src="imagens/suprimento_04_chegando-800.webp" srcset="imagens/suprimento_04_chegando-800.webp 800w, imagens/suprimento_04_chegando-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A chegada" loading="lazy" decoding="async"></button></div><figcaption><b>A chegada</b>Arma levantada: a fumaça foi vista por todos.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="suprimento_05_saque" aria-label="Ampliar: O saque"><img src="imagens/suprimento_05_saque-800.webp" srcset="imagens/suprimento_05_saque-800.webp 800w, imagens/suprimento_05_saque-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O saque" loading="lazy" decoding="async"></button></div><figcaption><b>O saque</b>Armas, munição e material esperando quem chegar inteiro.</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<section class="mata" id="terra">
+  <div class="miolo dupla">
+    <div class="texto">
+      <h2>Viva do que a terra dá</h2>
+      <p>Colha frutas no mato, guarde as sementes e comece a sua horta. Regue, deixe no sol e acompanhe crescer: depois da colheita, o pé continua lá e frutifica de novo.</p>
+      <ul>
+        <li>Acerola, goiaba, laranja e mamão, em canteiros no chão ou na laje</li>
+        <li>Pesca com boia: espere afundar e puxe depressa</li>
+        <li>Caça com carne, couro e ovos, tudo com preparo no fogo</li>
+        <li>Fome, sede, frio, sangramento e perna quebrada para administrar</li>
+      </ul>
+    </div>
+    <div class="carrossel" data-carrossel="terra" aria-label="Horta e pesca"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="horta_01" aria-label="Ampliar: A horta"><img src="imagens/horta_01-800.webp" srcset="imagens/horta_01-800.webp 800w, imagens/horta_01-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A horta" loading="lazy" decoding="async"></button></div><figcaption><b>A horta</b>Quatro frutíferas em canteiros, sempre a céu aberto.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="pesca_01" aria-label="Ampliar: A pesca"><img src="imagens/pesca_01-800.webp" srcset="imagens/pesca_01-800.webp 800w, imagens/pesca_01-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A pesca" loading="lazy" decoding="async"></button></div><figcaption><b>A pesca</b>Aponte para o lago, lance a linha e fique de olho na boia.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="lugar_lago_tarde" aria-label="Ampliar: O lago"><img src="imagens/lugar_lago_tarde-800.webp" srcset="imagens/lugar_lago_tarde-800.webp 800w, imagens/lugar_lago_tarde-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="O lago" loading="lazy" decoding="async"></button></div><figcaption><b>O lago</b>Água, peixe e bicho com sede.</figcaption></figure>
+    </div></div>
+  </div>
+  <div class="miolo"><h3 class="subtitulo">Quem mais mora aqui</h3></div>
+  <div class="carrossel" data-carrossel="bichos" data-modo="varios" aria-label="Animais"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="bicho_onca" aria-label="Ampliar: Onça-pintada"><img src="imagens/bicho_onca-800.webp" srcset="imagens/bicho_onca-800.webp 800w, imagens/bicho_onca-1600.webp 1600w" sizes="(max-width:700px) 90vw, 560px" width="1600" height="900" alt="Onça-pintada" loading="lazy" decoding="async"></button></div><figcaption><b>Onça-pintada</b>Predadora</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="bicho_capivaras" aria-label="Ampliar: Capivara"><img src="imagens/bicho_capivaras-800.webp" srcset="imagens/bicho_capivaras-800.webp 800w, imagens/bicho_capivaras-1600.webp 1600w" sizes="(max-width:700px) 90vw, 560px" width="1600" height="900" alt="Capivara" loading="lazy" decoding="async"></button></div><figcaption><b>Capivara</b>Sempre em grupo</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="bicho_lobos" aria-label="Ampliar: Lobo"><img src="imagens/bicho_lobos-800.webp" srcset="imagens/bicho_lobos-800.webp 800w, imagens/bicho_lobos-1600.webp 1600w" sizes="(max-width:700px) 90vw, 560px" width="1600" height="900" alt="Lobo" loading="lazy" decoding="async"></button></div><figcaption><b>Lobo</b>Caça em bando</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="bicho_arara" aria-label="Ampliar: Arara-vermelha"><img src="imagens/bicho_arara-800.webp" srcset="imagens/bicho_arara-800.webp 800w, imagens/bicho_arara-1600.webp 1600w" sizes="(max-width:700px) 90vw, 560px" width="1600" height="900" alt="Arara-vermelha" loading="lazy" decoding="async"></button></div><figcaption><b>Arara-vermelha</b>Levanta voo com o tiro</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="bicho_queixada" aria-label="Ampliar: Queixada"><img src="imagens/bicho_queixada-800.webp" srcset="imagens/bicho_queixada-800.webp 800w, imagens/bicho_queixada-1600.webp 1600w" sizes="(max-width:700px) 90vw, 560px" width="1600" height="900" alt="Queixada" loading="lazy" decoding="async"></button></div><figcaption><b>Queixada</b>Não gosta de visita</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="bicho_veado" aria-label="Ampliar: Veado-campeiro"><img src="imagens/bicho_veado-800.webp" srcset="imagens/bicho_veado-800.webp 800w, imagens/bicho_veado-1600.webp 1600w" sizes="(max-width:700px) 90vw, 560px" width="1600" height="900" alt="Veado-campeiro" loading="lazy" decoding="async"></button></div><figcaption><b>Veado-campeiro</b>Arisco</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="bicho_galinhas" aria-label="Ampliar: Galinha"><img src="imagens/bicho_galinhas-800.webp" srcset="imagens/bicho_galinhas-800.webp 800w, imagens/bicho_galinhas-1600.webp 1600w" sizes="(max-width:700px) 90vw, 560px" width="1600" height="900" alt="Galinha" loading="lazy" decoding="async"></button></div><figcaption><b>Galinha</b>Ovos e carne</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="bicho_ovelhas" aria-label="Ampliar: Ovelha"><img src="imagens/bicho_ovelhas-800.webp" srcset="imagens/bicho_ovelhas-800.webp 800w, imagens/bicho_ovelhas-1600.webp 1600w" sizes="(max-width:700px) 90vw, 560px" width="1600" height="900" alt="Ovelha" loading="lazy" decoding="async"></button></div><figcaption><b>Ovelha</b>Presa mansa</figcaption></figure>
+    </div></div>
+</section>
+
+<section class="lado palha" id="cachorro">
+  <div class="miolo dupla inversa">
+    <div class="texto">
+      <h2>Um pastor alemão que confia em você</h2>
+      <p>Encontre um cachorro solto, conquiste a confiança dele e dê um nome. Ele segue os seus passos, entra em casa com você e parte para cima do que ameaçar.</p>
+      <ul>
+        <li>Mande sentar, seguir, esperar ou atacar</li>
+        <li>Colete de couro com placas de ferro para ele aguentar mais</li>
+        <li>Coleira de ataque para a mordida ficar bem mais forte</li>
+      </ul>
+      <p class="aviso">Se você morrer, ele volta a ser selvagem.</p>
+    </div>
+    <div class="carrossel" data-carrossel="cachorro" aria-label="Cachorro"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="cachorro_02_sentado" aria-label="Ampliar: De guarda"><img src="imagens/cachorro_02_sentado-800.webp" srcset="imagens/cachorro_02_sentado-800.webp 800w, imagens/cachorro_02_sentado-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="De guarda" loading="lazy" decoding="async"></button></div><figcaption><b>De guarda</b>Sentado, ele fica onde você mandou.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="cachorro_01_correndo" aria-label="Ampliar: Em campo"><img src="imagens/cachorro_01_correndo-800.webp" srcset="imagens/cachorro_01_correndo-800.webp 800w, imagens/cachorro_01_correndo-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Em campo" loading="lazy" decoding="async"></button></div><figcaption><b>Em campo</b>Solto, acompanha você e enfrenta o que aparecer.</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<section class="palco neve" id="estacoes">
+  <div class="miolo cabeca">
+    <h2>O inverno chega em dez dias</h2>
+    <p>O ano gira a cada vinte dias do jogo: verão, outono, inverno e primavera, cinco dias cada. A paisagem muda de cor, a nevasca fecha a vista em poucos metros e os lagos congelam.</p>
+  </div>
+  <div class="carrossel" data-carrossel="estacoes" aria-label="Estações do ano"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="inverno_02_nevando" aria-label="Ampliar: Primeira neve"><img src="imagens/inverno_02_nevando-800.webp" srcset="imagens/inverno_02_nevando-800.webp 800w, imagens/inverno_02_nevando-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Primeira neve" loading="lazy" decoding="async"></button></div><figcaption><b>Primeira neve</b>Fogo aceso e porta fechada.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="inverno_05_favela" aria-label="Ampliar: A favela branca"><img src="imagens/inverno_05_favela-800.webp" srcset="imagens/inverno_05_favela-800.webp 800w, imagens/inverno_05_favela-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A favela branca" loading="lazy" decoding="async"></button></div><figcaption><b>A favela branca</b>O mesmo morro, outra cidade.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="inverno_03_nevasca" aria-label="Ampliar: Nevasca"><img src="imagens/inverno_03_nevasca-800.webp" srcset="imagens/inverno_03_nevasca-800.webp 800w, imagens/inverno_03_nevasca-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Nevasca" loading="lazy" decoding="async"></button></div><figcaption><b>Nevasca</b>Você enxerga poucos metros. Eles também.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="inverno_04_lago_congelado" aria-label="Ampliar: Lago congelado"><img src="imagens/inverno_04_lago_congelado-800.webp" srcset="imagens/inverno_04_lago_congelado-800.webp 800w, imagens/inverno_04_lago_congelado-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Lago congelado" loading="lazy" decoding="async"></button></div><figcaption><b>Lago congelado</b>Leve a picareta.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="inverno_01_base" aria-label="Ampliar: Manhã de inverno"><img src="imagens/inverno_01_base-800.webp" srcset="imagens/inverno_01_base-800.webp 800w, imagens/inverno_01_base-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Manhã de inverno" loading="lazy" decoding="async"></button></div><figcaption><b>Manhã de inverno</b>A horta espera a primavera.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="tempestade_01_3" aria-label="Ampliar: Tempestade"><img src="imagens/tempestade_01_3-800.webp" srcset="imagens/tempestade_01_3-800.webp 800w, imagens/tempestade_01_3-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Tempestade" loading="lazy" decoding="async"></button></div><figcaption><b>Tempestade</b>O barril enche enquanto a fogueira apaga.</figcaption></figure>
+    </div></div>
+  <div class="miolo pontos">
+    <div><h3>Vista-se</h3><p>Capacete, camisa, calça e sapato de couro seguram o frio e um pouco da pancada.</p></div>
+    <div><h3>Quebre o gelo</h3><p>Tire blocos do lago congelado e derreta no fogo para ter o que beber.</p></div>
+    <div><h3>Espere a tempestade</h3><p>A chuva enche o barril e rega a horta, mas apaga a fogueira que ficou do lado de fora.</p></div>
+  </div>
+</section>
+
+<section class="palco vinho" id="grupo">
+  <div class="miolo cabeca">
+    <h2>Até quatro no mesmo mundo</h2>
+    <p>Um constrói, outro caça, outro vigia a cerca, e alguém sempre esquece o portão aberto. Hospede o seu mundo e chame até três amigos, com um código ou no mesmo Wi-Fi. Vai jogar só? Funciona offline.</p>
+  </div>
+  <div class="carrossel" data-carrossel="grupo" aria-label="Jogo em grupo"><div class="trilho" tabindex="0">
+      <figure><div class="quadro"><video src="videos/horda.mp4" poster="imagens/online_05_horda_4-1600.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Contra a horda"></video></div><figcaption><b>Contra a horda</b>Três amigos, munição contada.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_02_grupo" aria-label="Ampliar: A turma"><img src="imagens/online_02_grupo-800.webp" srcset="imagens/online_02_grupo-800.webp 800w, imagens/online_02_grupo-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="A turma" loading="lazy" decoding="async"></button></div><figcaption><b>A turma</b>Cada um com o seu personagem e o seu equipamento.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_06_fogueira" aria-label="Ampliar: Depois da briga"><img src="imagens/online_06_fogueira-800.webp" srcset="imagens/online_06_fogueira-800.webp 800w, imagens/online_06_fogueira-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Depois da briga" loading="lazy" decoding="async"></button></div><figcaption><b>Depois da briga</b>Todos vivos em volta do fogo.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_01_visao_do_jogador" aria-label="Ampliar: Seus olhos"><img src="imagens/online_01_visao_do_jogador-800.webp" srcset="imagens/online_01_visao_do_jogador-800.webp 800w, imagens/online_01_visao_do_jogador-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Seus olhos" loading="lazy" decoding="async"></button></div><figcaption><b>Seus olhos</b>O mundo de vocês, em primeira pessoa.</figcaption></figure>
+      <figure><div class="quadro"><button type="button" class="abrir" data-foto="online_04_andando_5" aria-label="Ampliar: Em patrulha"><img src="imagens/online_04_andando_5-800.webp" srcset="imagens/online_04_andando_5-800.webp 800w, imagens/online_04_andando_5-1600.webp 1600w" sizes="(max-width:900px) 90vw, 1040px" width="1600" height="900" alt="Em patrulha" loading="lazy" decoding="async"></button></div><figcaption><b>Em patrulha</b>Ninguém sai sozinho para longe.</figcaption></figure>
+    </div></div>
+  <div class="miolo pontos">
+    <div><h3>Conversem por voz</h3><p>O microfone é do próprio jogo e só liga quando você quiser.</p></div>
+    <div><h3>Cuidado com a mira</h3><p>Tiro de amigo machuca. Mina de amigo também.</p></div>
+    <div><h3>Continuem depois</h3><p>O mundo fica salvo com quem hospeda, com a mochila e o lugar de cada um.</p></div>
+  </div>
+</section>
+
+<section class="tudo" id="tudo">
+  <div class="miolo">
+    <h2>Tudo o que existe em Terra Brava</h2>
+    <div class="listas" id="listas">
+      <div><h3>Construção</h3><ul><li>Fundação</li><li>Pilar</li><li>Parede</li><li>Parede com janela</li><li>Vão de porta</li><li>Porta</li><li>Teto</li><li>Teto com abertura</li><li>Alçapão</li><li>Escada</li><li>Escada de sótão</li><li>Rampa</li><li>Reforço de ferro</li><li>Baú</li><li>Placa com texto</li><li>Cama</li><li>Saco de dormir</li></ul></div>
+      <div><h3>Defesa</h3><ul><li>Cerca de espinhos</li><li>Cerca grande</li><li>Portão</li><li>Portão de metal</li><li>Cadeado</li><li>Grade de janela</li><li>Barricada</li><li>Estrepes</li><li>Armadilha de urso</li><li>Mina terrestre</li><li>Alarme</li></ul></div>
+      <div><h3>Energia</h3><ul><li>Painel solar</li><li>Gerador</li><li>Bateria</li><li>Lâmpada de parede</li><li>Lâmpada de teto</li><li>Interruptor geral</li><li>Refletor</li><li>Refletor de parede</li><li>Fogão elétrico</li><li>Localizador</li></ul></div>
+      <div><h3>Fábrica</h3><ul><li>Mineradora</li><li>Broca de aço</li><li>Esteira</li><li>Separador</li><li>Forno pequeno</li><li>Forno industrial</li><li>Prensa</li><li>Bancada industrial</li><li>Bancada de armas</li></ul></div>
+      <div><h3>Armas</h3><ul><li>Lança</li><li>Arco e flecha</li><li>Revólver</li><li>Duas pistolas</li><li>Espingarda 12</li><li>Fuzil de assalto</li><li>Fuzil de batalha</li><li>Rifle de ferrolho</li><li>C4</li></ul></div>
+      <div><h3>Acessórios</h3><ul><li>Lanterna de arma</li><li>Silenciador</li><li>Mira holográfica</li><li>Luneta 4x</li></ul></div>
+      <div><h3>Ferramentas</h3><ul><li>Pedra lascada</li><li>Machadinha</li><li>Machado</li><li>Machado de aço</li><li>Picareta</li><li>Picareta de aço</li><li>Tocha</li><li>Vara de pesca</li><li>Cantil</li><li>Bandagem</li></ul></div>
+      <div><h3>Comida e água</h3><ul><li>Acerola</li><li>Goiaba</li><li>Laranja</li><li>Mamão</li><li>Carne</li><li>Peixe</li><li>Ovos</li><li>Água fervida</li><li>Água da chuva</li><li>Gelo derretido</li><li>Canteiro</li><li>Coletor de chuva</li></ul></div>
+      <div><h3>Roupas</h3><ul><li>Capacete de couro</li><li>Camisa de couro</li><li>Calça de couro</li><li>Sapato de couro</li><li>Colete de cachorro</li><li>Coleira de ataque</li></ul></div>
+      <div><h3>Bichos</h3><ul><li>Onça-pintada</li><li>Lobo</li><li>Queixada</li><li>Porco bravo</li><li>Capivara</li><li>Veado-campeiro</li><li>Ovelha</li><li>Galinha</li><li>Arara-vermelha</li><li>Urubu</li><li>Pastor alemão</li></ul></div>
+      <div><h3>Clima</h3><ul><li>Verão</li><li>Outono</li><li>Inverno</li><li>Primavera</li><li>Chuva</li><li>Tempestade</li><li>Neve</li><li>Nevasca</li><li>Dia e noite</li></ul></div>
+      <div><h3>Material</h3><ul><li>Madeira</li><li>Pedra</li><li>Fibra</li><li>Couro</li><li>Minério de ferro</li><li>Enxofre</li><li>Carvão</li><li>Ferro fundido</li><li>Aço</li><li>Chapa de ferro</li><li>Engrenagem</li><li>Pólvora</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="duvidas">
+  <div class="miolo">
+    <h2>Antes de entrar</h2>
+    <details open><summary>Preciso de internet para jogar?</summary><p>Não. Sozinho, o jogo funciona offline. A internet só é usada para jogar com amigos à distância.</p></details>
+    <details><summary>Quantas pessoas jogam juntas?</summary><p>Até quatro: quem hospeda o mundo e mais três. Todos precisam ter a mesma versão do jogo.</p></details>
+    <details><summary>O que acontece com o mundo quando quem hospeda sai?</summary><p>A partida termina para o grupo, e o mundo fica salvo no aparelho de quem hospeda. Na próxima vez, cada um retoma de onde parou.</p></details>
+    <details><summary>Dá para jogar com controle?</summary><p>Dá. O jogo aceita controle, teclado e mouse, e botões de toque no celular.</p></details>
+  </div>
+</section>
+
+<section class="final" id="comprar">
+  <div class="miolo">
+    <img class="final-marca" src="imagens/marca.webp" width="900" height="490" alt="Terra Brava" loading="lazy">
+    <h2>Quanto tempo você aguenta nesta terra?</h2>
+    <div class="lojas" data-lojas>
+      <a class="loja" href="#comprar" data-loja="android"><svg viewBox="2.4 2 19.2 19.2" aria-hidden="true"><path d="M3 17.5a9 9 0 0 1 18 0z"/><path d="M7.2 9.8 5.3 6.5M16.8 9.8l1.9-3.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="14" r="1.05" class="olho"/><circle cx="16" cy="14" r="1.05" class="olho"/></svg><b>Android<small>Em desenvolvimento</small></b><span data-preco>R$ 29,90</span></a>
+      <a class="loja" href="#comprar" data-loja="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><b>iOS<small>Em desenvolvimento</small></b><span data-preco>R$ 29,90</span></a>
+      <a class="loja" href="#comprar" data-loja="steam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg><b>Steam<small>Em desenvolvimento</small></b><span data-preco>R$ 29,90</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="miolo"><span>Terra Brava</span><span>Todas as imagens desta página são do próprio jogo.</span><a href="#inicio">Voltar ao topo</a></div>
+</footer>
+
+<dialog id="aviso-loja" aria-labelledby="aviso-titulo">
+  <h2 id="aviso-titulo">Ainda em desenvolvimento</h2>
+  <p>Estamos preparando Terra Brava para <span id="aviso-nome"></span>. No lançamento, este botão vai levar direto para a compra, por <span data-preco>R$ 29,90</span>.</p>
+  <form method="dialog"><button>Entendi</button></form>
+</dialog>
+<dialog id="ampliada" aria-label="Imagem ampliada">
+  <img alt="">
+  <p></p>
+  <form method="dialog"><button aria-label="Fechar">Fechar</button></form>
+</dialog>
+
+<script src="lojas.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
